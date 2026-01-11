@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Todo Manager - Desktop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Daily Todo Manager</h1>
+            <p class="subtitle">Desktop Version</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <section class="progress-section" aria-label="진행률">
+                    <h2 class="section-title">진행률</h2>
+                    <div class="progress-info">
+                        <span class="progress-percent">0/0 완료 (0%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </section>
+
+                <section class="filter-section">
+                    <h2 class="section-title">카테고리 필터</h2>
+                    <nav class="filter-group" aria-label="카테고리 필터">
+                        <button type="button" class="filter-btn active" data-filter="all">
+                            <span class="filter-icon">📋</span>
+                            <span>전체</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="work">
+                            <span class="filter-icon">💼</span>
+                            <span>업무</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="personal">
+                            <span class="filter-icon">👤</span>
+                            <span>개인</span>
+                        </button>
+                        <button type="button" class="filter-btn" data-filter="study">
+                            <span class="filter-icon">📚</span>
+                            <span>공부</span>
+                        </button>
+                    </nav>
+                </section>
+
+                <section class="stats-section">
+                    <h2 class="section-title">통계</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card work">
+                            <span class="stat-label">업무</span>
+                            <span class="stat-count" id="work-count">0</span>
+                        </div>
+                        <div class="stat-card personal">
+                            <span class="stat-label">개인</span>
+                            <span class="stat-count" id="personal-count">0</span>
+                        </div>
+                        <div class="stat-card study">
+                            <span class="stat-label">공부</span>
+                            <span class="stat-count" id="study-count">0</span>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="todo-main">
+                <form class="todo-form" aria-label="할 일 추가">
+                    <div class="form-row">
+                        <input
+                            type="text"
+                            class="todo-input"
+                            placeholder="새로운 할 일을 입력하세요..."
+                            required
+                            aria-label="할 일 입력"
+                        >
+                        <select class="category-select" aria-label="카테고리 선택">
+                            <option value="work">업무</option>
+                            <option value="personal">개인</option>
+                            <option value="study">공부</option>
+                        </select>
+                        <button type="submit" class="add-btn">
+                            <span class="btn-icon">+</span>
+                            <span>추가</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="todo-list-container">
+                    <div class="list-header">
+                        <h2 class="section-title">할 일 목록</h2>
+                        <span class="todo-count">총 0개</span>
+                    </div>
+                    <ul class="todo-list" aria-label="할 일 목록">
+                        <!-- 할 일 항목이 여기에 동적으로 추가됩니다 -->
+                    </ul>
+                </div>
+            </main>
+        </div>
+
+        <footer class="app-footer">
+            <p>&copy; 2024 Daily Todo Manager - Desktop Version</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
